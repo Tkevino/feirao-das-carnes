@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cardápio Interativo - Feirão das Carnes</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <h1>Feirão das Carnes</h1>
+        <p>Toque na parte do boi para ver o corte e o preço</p>
+    </header>
+
+    <main>
+        <section id="mapa-container">
+            <img src="mapa-boi.png" alt="Mapa de cortes bovinos" id="mapa-boi">
+            <div id="mapa-overlays"></div>
+        </section>
+
+        <section id="lista-container">
+            
+            <div class="quadrante">
+                <h2>Quarto Traseiro</h2>
+                <ul id="lista-traseiro">
+                    </ul>
+            </div>
+
+            <div class="quadrante">
+                <h2>Quarto Dianteiro</h2>
+                <ul id="lista-dianteiro">
+                    </ul>
+            </div>
+
+        </section>
+    </main>
+
+    <script src="dados.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

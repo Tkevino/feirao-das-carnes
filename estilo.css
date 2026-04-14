@@ -1,0 +1,158 @@
+/* estilo.css - Visual do Cardápio Interativo Feirão das Carnes */
+
+:root {
+    --bg-header: #8a0b0b; /* Vermelho escuro para o cabeçalho */
+    --txt-header: #fff; /* Texto branco no cabeçalho */
+    --bg-quadrante: #f4f4f4; /* Fundo cinza claro para a lista */
+    --txt-quadrante: #333; /* Texto escuro na lista */
+    --destaque: #2ecc71; /* Verde esmeralda para o destaque de seleção */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background-color: #fff;
+    color: #333;
+}
+
+/* --- Cabeçalho --- */
+header {
+    background-color: var(--bg-header);
+    color: var(--txt-header);
+    text-align: center;
+    padding: 1.5rem 1rem;
+}
+
+header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+}
+
+header p {
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+/* --- Main --- */
+main {
+    padding: 1rem;
+}
+
+/* --- Container do Mapa Interativo --- */
+#mapa-container {
+    position: relative; /* FUNDAMENTAL para os overlays funcionarem */
+    display: flex;
+    justify-content: center;
+    margin-bottom: 2rem;
+}
+
+#mapa-boi {
+    max-width: 100%;
+    height: auto;
+}
+
+/* Container para os overlays (pontos de clique) */
+#mapa-overlays {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+/* Classe para o "ponto de clique" (overlay) gerado pelo JS */
+.overlay {
+    position: absolute;
+    border-radius: 50%; /* Faz o ponto ser redondo */
+    border: 2px solid rgba(138, 11, 11, 0.4); /* Borda vermelha translúcida */
+    cursor: pointer;
+    background-color: rgba(138, 11, 11, 0.1); /* Fundo vermelho quase invisível */
+    transform: translate(-50%, -50%); /* Centraliza o ponto na coordenada exata */
+    transition: all 0.2s ease-in-out;
+}
+
+/* Efeito ao passar o mouse (desktop) */
+.overlay:hover {
+    border-color: var(--bg-header);
+    background-color: rgba(138, 11, 11, 0.3);
+}
+
+/* --- Container da Lista de Cortes --- */
+#lista-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.quadrante {
+    background-color: var(--bg-quadrante);
+    border-radius: 8px;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.quadrante h2 {
+    font-size: 1.4rem;
+    color: var(--bg-header);
+    border-bottom: 2px solid var(--bg-header);
+    padding-bottom: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+ul {
+    list-style: none;
+}
+
+li {
+    font-size: 1rem;
+    color: var(--txt-quadrante);
+    padding: 0.5rem 0;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    justify-content: space-between;
+}
+
+li:last-child {
+    border-bottom: none;
+}
+
+/* Parte do nome/código na lista */
+.item-info {
+    display: flex;
+    gap: 0.5rem;
+    flex: 1;
+}
+
+.item-codigo {
+    color: var(--bg-header);
+    font-weight: bold;
+    width: 2rem; /* Espaço fixo para o código alinhado */
+    text-align: right;
+}
+
+.item-nome {
+    font-weight: 500;
+}
+
+/* Parte do preço na lista */
+.item-preco {
+    font-weight: 700;
+}
+
+/* Classe que o JS adiciona para dar destaque ao item clicado */
+.destaque {
+    background-color: rgba(46, 204, 113, 0.2) !important; /* Fundo verde translúcido */
+    transition: background-color 0.3s ease;
+}
+
+/* Responsividade (Desktop) */
+@media (min-width: 768px) {
+    #lista-container {
+        flex-direction: row; /* Coloca os quadrantes lado a lado */
+    }
+}
